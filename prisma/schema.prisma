@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  fan
+  admin
+}
+
+model User {
+  id          String @id @default(cuid())
+  email       String @unique
+  name        String
+  password    String
+  role        Role @default(fan)
+  createdAt   DateTime @default(now())
+  sessions    Session[]
+  predictions Prediction[]
+  messages    Message[]
+}
+
+model Session {
+  digest    String @id
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+}
+
+model Match {
+  id       String @id
+  seq      Int @default(0)
+  board    Json
+  nextAt   DateTime @default(now())
+  balls    Ball[]
+}
+
+model Ball {
+  matchId    String
+  match      Match @relation(fields: [matchId], references: [id])
+  seq        Int
+  cycle      Int
+  innings    Int
+  over       Int
+  data       Json
+  commentary String
+  ai         Boolean @default(false)
+  createdAt  DateTime @default(now())
+  @@id([matchId, seq])
+  @@index([matchId, cycle, innings, over])
+}
+
+model Innings {
+  matchId String
+  cycle   Int
+  innings Int
+  stats   Json
+  summary Json
+  result  String?
+  @@id([matchId, cycle, innings])
+}
+
+model Prediction {
+  id        String @id @default(cuid())
+  userId    String
+  user      User @relation(fields: [userId], references: [id])
+  matchId   String
+  cycle     Int
+  innings   Int
+  over      Int
+  bucket    String
+  points    Int?
+  void      Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@unique([matchId, cycle, innings, over, userId])
+}
+
+model Message {
+  id        Int @id @default(autoincrement())
+  userId    String
+  user      User @relation(fields: [userId], references: [id])
+  matchId   String
+  text      String
+  createdAt DateTime @default(now())
+  @@index([matchId, id])
+}
+
+model Event {
+  id        Int @id @default(autoincrement())
+  data      Json
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
+
+model Rate {
+  key   String @id
+  times Json
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  endpoint String @id
+  details Json
+}
