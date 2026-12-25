@@ -2,11 +2,15 @@
   "name": "krikbuzz-live",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=22.14" },
+  "engines": {
+    "node": ">=22.14"
+  },
   "scripts": {
     "dev": "tsx server.ts --dev",
     "build": "prisma generate && next build --webpack",
     "start": "tsx server.ts",
+    "start:live": "tsx server.ts --live-ai",
+    "format": "prettier --write lib ui pages scripts server.ts public/sw.js",
     "admin": "tsx scripts/admin.ts",
     "postinstall": "prisma generate"
   },
@@ -30,15 +34,16 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss":"^4.1.0",
+    "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24.0.0",
-    "@types/pg":"^8.16.0",
+    "@types/pg": "^8.16.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/web-push": "^3.6.0",
-    "@types/ws":"^8.18.1",
-    "prisma":"6.19.3",
-    "tailwindcss":"^4.1.0",
-    "typescript":"^5.9.3"
+    "@types/ws": "^8.18.1",
+    "prettier": "^3.10.3",
+    "prisma": "6.19.3",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.3"
   }
 }
