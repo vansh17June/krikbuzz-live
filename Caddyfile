@@ -1,0 +1,7 @@
+:80 {
+  reverse_proxy main:3000 replica:3000 {
+    lb_policy round_robin
+    fail_duration 10s
+    lb_try_duration 4s
+  }
+}

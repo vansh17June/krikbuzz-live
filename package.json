@@ -10,6 +10,7 @@
     "build": "prisma generate && next build --webpack",
     "start": "tsx server.ts",
     "start:live": "tsx server.ts --live-ai",
+    "stop:local": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File ./scripts/stop-local.ps1",
     "format": "prettier --write lib ui pages scripts server.ts public/sw.js",
     "admin": "tsx scripts/admin.ts",
     "postinstall": "prisma generate"
